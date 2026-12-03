@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Expense</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add New Expense</h1>
+
+    
+<form method="POST" action="/add-expense">
+
+    <label>Amount (₹)</label>
+    <input type="number" name="amount" min="0.01"
+           step="0.01" required>
+
+    <label>Category</label>
+    <select name="category" required>
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Education">Education</option>
+        <option value="Bills">Bills</option>
+        <option value="Others">Others</option>
+    </select>
+
+    <label>Description</label>
+    <input type="text" name="description">
+
+    <label>Date</label>
+    <input type="date" name="expense_date" required>
+
+    <button type="submit">Save Expense</button>
+
+</form>
+
+
+</div>
+
+</body>
+</html>

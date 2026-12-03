@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Edit Expense</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #159b70;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Expense</h1>
+
+    <form method="POST">
+
+        <label>Amount (₹)</label>
+
+        <input type="number"
+               name="amount"
+               step="0.01"
+               min="0.01"
+               value="{{ expense['amount'] }}"
+               required>
+
+        <label>Category</label>
+
+        <select name="category" required>
+
+            {% for category in ['Food', 'Travel', 'Shopping', 'Education', 'Bills', 'Others'] %}
+
+            <option value="{{ category }}"
+                {% if expense['category'] == category %}selected{% endif %}>
+                {{ category }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Description</label>
+
+        <input type="text"
+               name="description"
+               value="{{ expense['description'] or '' }}">
+
+        <label>Date</label>
+
+        <input type="date"
+               name="expense_date"
+               value="{{ expense['expense_date'] }}"
+               required>
+
+        <button type="submit">Update Expense</button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

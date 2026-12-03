@@ -30,13 +30,16 @@ def create_table():
     conn.close()
 
 
+# Initialize database when application starts
+create_table()
+
+
 # Home page
 @app.route('/')
 def home():
 
     conn = get_db_connection()
 
-    # Display ID in ascending order
     expenses = conn.execute(
         'SELECT * FROM expenses ORDER BY id ASC'
     ).fetchall()
@@ -159,5 +162,4 @@ def delete_expense(id):
 
 
 if __name__ == '__main__':
-    create_table()
-    app.run(debug=True)
+    app.run(debug=False)
